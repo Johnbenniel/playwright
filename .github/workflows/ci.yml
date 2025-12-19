@@ -27,21 +27,7 @@ jobs:
     - name: Install Playwright browsers
       run: playwright install
 
-    - name: Run tests with Allure
-      run: pytest tests/ --alluredir=allure-results -v
+    - name: Run tests
+      run: pytest tests/ -v
       env:
         CI: true  # Optional: For headless mode
-
-    - name: Generate Allure report
-      if: always()  # Run even if tests fail
-      run: |
-        pip install allure-pytest  # If not in requirements.txt
-        allure generate allure-results --clean
-
-    - name: Upload Allure report
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: allure-report
-        path: allure-report/
-        retention-days: 7  # Keep for 7 days
